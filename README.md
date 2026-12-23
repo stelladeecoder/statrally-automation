@@ -32,8 +32,12 @@ The Bitcoin dashboard, model, YouTube broadcast and Discord alerts are planned. 
 - **Discord** will carry timestamped updates, round results and weekly summaries.
 - **GitHub** will document the methods, evaluation and release history.
 
-## Earlier work
+## Run the tests
 
-StatRally has moved from sports predictions to Bitcoin research. The [original sports project overview](./docs/sports-research-archive.md) and code remain available for reference. The sports schedules in this repository are paused. Manual workflows remain available.
+The current Python modules include a health check and a contract ledger for manually supplied transactions. Run the tests from the repository root with Python 3.
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests
+```
 
 *The Edge Is in the Data.*
