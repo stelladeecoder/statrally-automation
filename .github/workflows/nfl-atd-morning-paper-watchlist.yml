@@ -5,8 +5,9 @@ on:
       - '.github/workflows/nfl-atd-morning-paper-watchlist.yml'
       - 'src/nfl_atd_morning_watchlist.py'
       - 'tests/test_nfl_atd_morning_watchlist.py'
-  schedule:
-    - cron: '0 15 * * *'
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: '0 15 * * *'
   workflow_dispatch:
 permissions:
   contents: read

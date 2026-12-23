@@ -1,8 +1,9 @@
 name: StatRally parity scheduled delivery watchdog
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "45 16,22 * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: "45 16,22 * * *"
 permissions:
   contents: read
   actions: read

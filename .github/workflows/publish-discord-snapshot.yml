@@ -8,8 +8,9 @@ on:
       - "discord-app/build-snapshot.mjs"
       - "discord-app/platform-data.mjs"
       - ".github/workflows/publish-discord-snapshot.yml"
-  schedule:
-    - cron: "*/10 * * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: "*/10 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

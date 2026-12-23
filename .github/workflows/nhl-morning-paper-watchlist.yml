@@ -5,9 +5,10 @@ on:
       - '.github/workflows/nhl-morning-paper-watchlist.yml'
       - 'src/nhl_morning_watchlist.py'
       - 'tests/test_nhl_morning_watchlist.py'
-  schedule:
-    - cron: '0 11 * * *'
-    - cron: '0 12 * * *'
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: '0 11 * * *'
+  #   - cron: '0 12 * * *'
   workflow_dispatch:
 permissions:
   contents: read

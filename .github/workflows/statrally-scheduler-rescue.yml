@@ -1,9 +1,10 @@
 name: StatRally independent scheduler rescue
 on:
   workflow_dispatch:
-  schedule:
-    # Independent ten-minute wake-up when the scheduler's self-dispatch stops.
-    - cron: "3,13,23,33,43,53 * * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   # Independent ten-minute wake-up when the scheduler's self-dispatch stops.
+  #   - cron: "3,13,23,33,43,53 * * * *"
   workflow_run:
     workflows: ["StatRally automatic posting scheduler"]
     types: [completed]

@@ -11,8 +11,9 @@ on:
     workflows:
       - "StatRally soccer + NHL Even Odd research beta"
     types: [completed]
-  schedule:
-    - cron: "45 15 * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: "45 15 * * *"
 permissions:
   contents: read
   issues: write

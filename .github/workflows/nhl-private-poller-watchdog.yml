@@ -1,9 +1,10 @@
 name: NHL private PAPER poller cross-repository watchdog
 on:
-  schedule:
-    # Offset from private five-minute cron to avoid simultaneous starts.
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 18-23 * * *"
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 0-9 * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   # Offset from private five-minute cron to avoid simultaneous starts.
+  #   - cron: "2,7,12,17,22,27,32,37,42,47,52,57 18-23 * * *"
+  #   - cron: "2,7,12,17,22,27,32,37,42,47,52,57 0-9 * * *"
   workflow_dispatch:
   pull_request:
     paths: ['.github/workflows/nhl-private-poller-watchdog.yml']

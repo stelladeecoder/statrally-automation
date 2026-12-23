@@ -4,8 +4,9 @@ on:
   push:
     branches: [main]
     paths: [".github/workflows/parity-admin-alerts.yml", "src/parity_admin_alerts.py"]
-  schedule:
-    - cron: "25 * * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: "25 * * * *"
   workflow_run:
     workflows: ["Read private Even Odd model handoff into research ledger", "StatRally Even/Odd Discord recaps"]
     types: [completed]

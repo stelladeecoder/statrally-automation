@@ -11,8 +11,9 @@ on:
     branches: [main]
     paths:
       - .github/workflows/international-research-picks.yml
-  schedule:
-    - cron: "05 09,10 * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: "05 09,10 * * *"
 permissions:
   contents: read
   issues: write

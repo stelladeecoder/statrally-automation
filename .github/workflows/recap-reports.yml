@@ -6,10 +6,11 @@ on:
         description: Publish verified recap reports to configured channels
         type: boolean
         default: false
-  schedule:
-    # Dual UTC windows cover 9:10 AM Central in standard/daylight time.
-    # Both windows run; durable ledger receipts prevent duplicate report posts.
-    - cron: "10 14,15 * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   # Dual UTC windows cover 9:10 AM Central in standard/daylight time.
+  #   # Both windows run; durable ledger receipts prevent duplicate report posts.
+  #   - cron: "10 14,15 * * *"
 permissions:
   contents: read
   issues: write

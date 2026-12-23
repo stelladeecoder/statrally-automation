@@ -1,8 +1,9 @@
 name: StatRally automatic posting scheduler
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   - cron: "*/5 * * * *"
   push:
     branches: [main]
     paths:

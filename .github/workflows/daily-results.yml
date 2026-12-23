@@ -15,10 +15,11 @@ on:
     # One-off recovery when this workflow is repaired, without running on data commits.
     branches: [main]
     paths: [".github/workflows/daily-results.yml"]
-  schedule:
-    # Dual UTC windows cover 8:15 AM Central in both standard/daylight time.
-    # Both windows run; durable ledger receipts make repeat delivery idempotent.
-    - cron: "15 13,14 * * *"
+  # Sports schedule paused. Manual runs remain available.
+  # schedule:
+  #   # Dual UTC windows cover 8:15 AM Central in both standard/daylight time.
+  #   # Both windows run; durable ledger receipts make repeat delivery idempotent.
+  #   - cron: "15 13,14 * * *"
 permissions:
   contents: read
   issues: write

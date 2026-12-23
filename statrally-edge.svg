@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 228" width="1100" height="228" role="img" aria-label="StatRally | The 15 Minute Edge">
+<rect width="1100" height="228" rx="16" fill="#071e1c"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="bold">
+<path fill="#52f5b3" d="M44 63l14-20v20zm19 0V41l14-16v38z"/>
+<text x="91" y="62" fill="#52f5b3" font-size="26" letter-spacing="4">STATRALLY</text>
+<text x="41" y="139" fill="#f6fffa" font-size="61" letter-spacing="-2">The 15 Minute <tspan fill="#52f5b3">Edge</tspan></text>
+<text x="45" y="187" fill="#b5d7ce" font-size="18" letter-spacing="3">BITCOIN FORECASTING</text>
+</g>
+<path d="M682 142H1060" stroke="#ffbf47" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M862 92Q923 48 1060 23V191Q934 153 862 92" fill="#ae96ff" opacity=".26"/>
+<path d="M862 92Q946 67 1060 61V144Q932 125 862 92" fill="#ae96ff" opacity=".5"/>
+<path d="M862 92H1060" stroke="#d8caff" stroke-width="2" stroke-dasharray="5 5"/>
+<g stroke="#ff8077" fill="#ff8077" stroke-width="3"><path d="M703 65v71m30-39v80"/><path d="M696 82h14v30h-14zm30 35h14v34h-14z"/></g>
+<g stroke="#52f5b3" fill="#52f5b3" stroke-width="3"><path d="M763 124v60m30-81v52m30-82v68"/><path d="M756 138h14v20h-14zm30-19h14v16h-14zm30-27h14v25h-14z"/></g>
+<circle cx="862" cy="92" r="6" fill="white"/></svg>

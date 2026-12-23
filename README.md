@@ -1,67 +1,39 @@
-<div align="center">
+![StatRally | The 15 Minute Edge](./statrally-edge.svg)
 
-# StatRally
+# StatRally | The 15 Minute Edge
 
-### The Edge Is in the Data.
+**Bitcoin forecasting · 15-minute markets · Research in development**
 
-**NHL Moneyline · NFL Anytime Touchdown · Kalshi Paper Trading**
+Can a model estimate whether Bitcoin will finish a 15-minute round above or below its opening reference price more accurately than the market does? StatRally will track that question one timestamped forecast at a time.
 
-![Access: Free](https://img.shields.io/badge/Access-Free-16a34a?style=for-the-badge)
-![Mobile App: Coming Soon](https://img.shields.io/badge/Mobile%20App-Coming%20Soon-0891b2?style=for-the-badge)
-![NHL Moneyline: Research](https://img.shields.io/badge/NHL%20Moneyline-Research%20Beta-64748b?style=for-the-badge)
-![Execution: Paper Only](https://img.shields.io/badge/Trading-Paper%20Only-0891b2?style=for-the-badge)
+**Project status**  
+The Bitcoin dashboard, model, YouTube broadcast and Discord alerts are planned. There are no verified BTC performance results or live signals here yet.
 
-Follow **NHL game-winner** and **NFL anytime touchdown** probabilities, compare them with available Kalshi quotes, and track hypothetical paper results.
+## What viewers will see
 
-**Free access. Mobile experience coming soon.**
+| Dashboard feature | What it will show |
+| --- | --- |
+| 30-second candles | How BTC moved during the round, with the price to beat and time remaining |
+| Forecast cone | A range of possible closing prices that updates as the round progresses |
+| UP / DOWN estimates | Model probabilities alongside market quotes, with a timestamp for each |
+| Rebound tracker | How often a contract offered at 30¢ can later be sold at 60¢ before expiry, including missed exits |
+| Scoreboard | Every recorded forecast, its resolution and aggregate performance by time remaining |
 
-</div>
+## How the research will work
 
----
+1. **Record the market.** Save the venue, round, reference feed, settlement rules, timestamps and available bids and asks. Flag stale data and missing quotes.
+2. **Test the forecast.** Start with a simple baseline. Train on earlier rounds and evaluate on later ones. Keep all observations from each round together.
+3. **Publish the evidence.** Compare probability errors against market estimates at the same time using Brier scores. Show sample sizes and check whether outcomes match the forecast probabilities.
+4. **Test the strategy separately.** Include fees, spreads, available depth and losing trades in paper results. A correct direction forecast alone does not establish profitability.
 
-## What is StatRally?
+## Planned channels
 
-StatRally is an independent sports analytics research project. It compares pregame probabilities with available Kalshi quotes and tracks hypothetical paper results.
+- **YouTube** will show the dashboard, countdown and forecast history.
+- **Discord** will carry timestamped updates, round results and weekly summaries.
+- **GitHub** will document the methods, evaluation and release history.
 
-| Market | What the model estimates |
-|---|---|
-| **NHL Moneyline** | The probability a team wins the full game. |
-| **NFL Anytime Touchdown (ATD)** | The probability a player scores at least one touchdown. Passing touchdowns thrown do not count as touchdowns scored by the passer. |
+## Earlier work
 
-A paper signal requires a verified market match, a usable quote, and positive expected value after fees. NFL ATD also requires verified pregame player eligibility. Real-money orders are disabled.
+StatRally has moved from sports predictions to Bitcoin research. The [original sports project overview](./docs/sports-research-archive.md) and code remain available for reference. The sports schedules in this repository are paused. Manual workflows remain available.
 
-### What the numbers mean
-
-- **Model probability** estimates an NHL team win or an NFL player scoring at least one touchdown.
-- **Kalshi Executable Ask:** The price inferred from the current opposing orderbook bids at the hypothetical contract size. A displayed quote is **not** an actual execution.
-- **Fee and Orderbook Depth:** The estimated or verified applicable transaction cost and the available quantity supporting that quote.
-- **Net EV:** Hypothetical expected value after applicable fees, shown only when the required market and fee inputs are verified. Otherwise the game stays **NO BET**.
-- **Odds Tier:** **Underdog** (selected YES ask below $0.50), **Short Favorite** ($0.50–$0.59), or **Heavy Favorite** ($0.60+).
-- **CLV:** The movement from the recorded pregame entry ask to the observed near-puck-drop closing ask; a **quote-to-quote proxy**, not a realized fill.
-
-## Current launch status
-
-- **NHL Moneyline** uses pregame quotes, near-puck-drop closing quotes, and verified settlements to measure hypothetical results.
-- **NFL ATD** has scheduled paper evaluation and reporting. Live end-to-end delivery remains unverified. Incomplete player eligibility, market, quote, or fee evidence blocks qualification.
-
-The research aims to collect and review **150–250 completed, independently logged paper games** before evaluating the evidence. That sample target does **not** automatically authorize real trading.
-
-## Other sports and historical research
-
-Earlier NHL Even/Odd publishing was retired in favor of Moneyline research. Historical Even/Odd, Over/Under, and soccer research remain available for reproducibility. La Liga BTTS is deferred.
-
-Configured markets do not guarantee a game, a qualified prediction, or an available contract on every date.
-
-## 📱 Mobile experience coming soon
-
-A mobile-friendly dashboard is under development. Public availability will be announced after verification. There is no active public registration or invitation link listed here.
-
-## Transparency
-
-StatRally provides independent research and hypothetical paper-trading analytics, **not financial advice or guarantees**. Probabilities can be inaccurate; market prices change, liquidity may be insufficient, and fees reduce potential returns. Historical backtests and paper results do not establish future profitability.
-
-**No real-money orders are enabled.**
-
----
-
-<sub>© 2026 StatRally. The Edge Is in the Data.</sub>
+*The Edge Is in the Data.*
