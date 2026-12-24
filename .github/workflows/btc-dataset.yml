@@ -8,8 +8,11 @@ on:
   schedule:
     - cron: '19 */6 * * *'
 permissions:
-  contents: read
+  contents: write
   actions: read
+concurrency:
+  group: btc-research-archive
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,6 +22,19 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Restore persistent public research archive
+        run: |
+          git fetch origin refs/heads/btc-research-data:refs/remotes/origin/btc-research-data || {
+            if git ls-remote --exit-code --heads origin btc-research-data; then exit 1; else test "$?" = 2; fi
+          }
+          if git show-ref --verify --quiet refs/remotes/origin/btc-research-data; then
+            git worktree add --detach "$RUNNER_TEMP/research-data" origin/btc-research-data
+          else
+            git worktree add --detach "$RUNNER_TEMP/research-data" HEAD
+            git -C "$RUNNER_TEMP/research-data" switch --orphan btc-research-data
+          fi
+          mkdir -p "$RUNNER_TEMP/research-data/archive"
+          ln -s "$RUNNER_TEMP/research-data/archive" archive
       - name: Retrieve recent artifacts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -27,10 +43,22 @@ jobs:
           gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | select(.name | startswith("btc-snapshot-") or startswith("settlement-verification")) | [.id,.workflow_run.id] | @tsv' > artifacts.tsv
           head -n 200 artifacts.tsv > recent.tsv
           while IFS=$'\t' read -r id run; do
+            test ! -f "archive/$id/.complete" || continue
             mkdir -p "archive/$id"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
             unzip -oq "$RUNNER_TEMP/$id.zip" -d "archive/$id"
+            touch "archive/$id/.complete"
           done < recent.tsv
+      - name: Persist public market data
+        run: |
+          cd "$RUNNER_TEMP/research-data"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive public BTC research artifacts"
+            git push origin HEAD:refs/heads/btc-research-data
+          fi
       - run: python src/btc_dataset.py archive
       - uses: actions/upload-artifact@v6
         with:
