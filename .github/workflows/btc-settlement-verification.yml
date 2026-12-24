@@ -1,0 +1,25 @@
+name: BTC settlement verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - src/btc_settlement.py
+      - .github/workflows/btc-settlement-verification.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python src/btc_settlement.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: settlement-verification
+          path: snapshots/settlements_*.json
+          retention-days: 30
