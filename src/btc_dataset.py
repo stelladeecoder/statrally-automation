@@ -1,6 +1,7 @@
 """Join archived snapshots to verified settlements without using future features."""
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 def build(root):
@@ -18,14 +19,26 @@ def build(root):
     for path in sorted(root.rglob("btc_us_*.json")):
         snap = json.loads(path.read_text())
         for market in snap.get("markets", []):
-            slug = market.get("slug")
+            slug = market.get("market_slug")
             stamp = market.get("book_timestamp")
             if slug not in labels or slug in conflicts or not stamp:
                 continue
-            key = (slug, str(stamp))
+            try:
+                start, end, book, observed, ready = map(datetime.fromisoformat, (
+                    market["window_start"], market["end_date"], stamp,
+                    snap["observed_at"], snap["completed_at"]))
+                if not start <= observed <= ready < end or not start <= book <= ready:
+                    continue
+                spot = snap.get("btc_spot")
+                if spot and not (datetime.fromisoformat(spot["trade_timestamp"]) <=
+                                 datetime.fromisoformat(spot["received_at"]) <= ready):
+                    spot = None
+            except (KeyError, ValueError, TypeError):
+                continue
+            key = (slug, book.isoformat())
             row = {"market_slug": slug, "book_timestamp": stamp,
-                   "observed_at": snap.get("observed_at"),
-                   "market": market, "btc_spot": snap.get("btc_spot"),
+                   "observed_at": ready.isoformat(),
+                   "market": {k: market.get(k) for k in ("duration_seconds", "window_start", "end_date", "price_to_beat", "two_sided", "outcomes", "metrics")}, "btc_spot": spot,
                    "target_up": labels[slug]}
             if key not in observations or str(row["observed_at"]) < str(observations[key]["observed_at"]):
                 observations[key] = row
