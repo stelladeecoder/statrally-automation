@@ -1,6 +1,8 @@
 name: BTC settlement verification
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
   push:
     paths:
       - src/btc_settlement.py
@@ -20,6 +22,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: settlement-verification
+          name: settlement-verification-${{ github.run_id }}
           path: snapshots/settlements_*.json
           retention-days: 30
