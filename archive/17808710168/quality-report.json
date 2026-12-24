@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "files": 12,
+    "missing_spot": 0,
+    "spot_observations": 12,
+    "spot_age_over_30s": 0,
+    "spot_future_timestamp": 0,
+    "spot_invalid": 0,
+    "partial_slots": 2,
+    "reported_errors": 2,
+    "observations": 22,
+    "repeated_book_timestamps": 11,
+    "outside_window": 0,
+    "one_sided": 2,
+    "missing_price_to_beat": 0,
+    "book_age_over_30s": 0,
+    "future_book_timestamp": 0,
+    "invalid_quotes": 0
+  },
+  "observations_by_duration": {
+    "300": 10,
+    "900": 12
+  },
+  "unique_market_timestamp_pairs": 11
+}

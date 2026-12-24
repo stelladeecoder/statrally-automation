@@ -1,0 +1,1620 @@
+[
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2255z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:55:00+00:00",
+    "window_end": "2026-12-24T23:00:00+00:00",
+    "contract_settlement": null,
+    "winning_outcome": null,
+    "status": "unavailable",
+    "error": "HTTP Error 404: Not Found",
+    "retrieved_at": "2026-12-24T23:01:17.725662+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2250z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:50:00+00:00",
+    "window_end": "2026-12-24T22:55:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2250z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2250z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7668916",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2250z",
+          "createdAt": "2026-12-24T11:08:02Z",
+          "updatedAt": "2026-12-24T11:08:02Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834976,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7668917",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2250z",
+          "createdAt": "2026-12-24T11:08:02Z",
+          "updatedAt": "2026-12-24T11:08:02Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834976,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:50:00Z",
+        "windowEnd": "2026-12-24T22:55:00Z",
+        "priceToBeat": {
+          "value": "48880.18",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49173.68",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:55:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:17.863878+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2245z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:45:00+00:00",
+    "window_end": "2026-12-24T22:50:00+00:00",
+    "contract_settlement": "0",
+    "winning_outcome": "Down",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2245z",
+      "settlement": 0
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2245z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7668864",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2245z",
+          "createdAt": "2026-12-24T11:08:01Z",
+          "updatedAt": "2026-12-24T11:08:01Z",
+          "description": "Yes",
+          "price": "0",
+          "marketId": 3834950,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7668865",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2245z",
+          "createdAt": "2026-12-24T11:08:01Z",
+          "updatedAt": "2026-12-24T11:08:01Z",
+          "description": "No",
+          "price": "1",
+          "marketId": 3834950,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"0\",\"1\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:45:00Z",
+        "windowEnd": "2026-12-24T22:50:00Z",
+        "priceToBeat": {
+          "value": "48916.99",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48880.18",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:50:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 0,
+    "retrieved_at": "2026-12-24T23:01:17.856408+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2240z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:40:00+00:00",
+    "window_end": "2026-12-24T22:45:00+00:00",
+    "contract_settlement": "0",
+    "winning_outcome": "Down",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2240z",
+      "settlement": 0
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2240z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7668866",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2240z",
+          "createdAt": "2026-12-24T11:08:01Z",
+          "updatedAt": "2026-12-24T11:08:01Z",
+          "description": "Yes",
+          "price": "0",
+          "marketId": 3834951,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7668867",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2240z",
+          "createdAt": "2026-12-24T11:08:01Z",
+          "updatedAt": "2026-12-24T11:08:01Z",
+          "description": "No",
+          "price": "1",
+          "marketId": 3834951,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"0\",\"1\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:40:00Z",
+        "windowEnd": "2026-12-24T22:45:00Z",
+        "priceToBeat": {
+          "value": "49089.64",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48916.99",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:45:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 0,
+    "retrieved_at": "2026-12-24T23:01:17.858816+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2235z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:35:00+00:00",
+    "window_end": "2026-12-24T22:40:00+00:00",
+    "contract_settlement": "0",
+    "winning_outcome": "Down",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2235z",
+      "settlement": 0
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2235z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7668946",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2235z",
+          "createdAt": "2026-12-24T11:08:02Z",
+          "updatedAt": "2026-12-24T11:08:02Z",
+          "description": "Yes",
+          "price": "0",
+          "marketId": 3834991,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7668947",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2235z",
+          "createdAt": "2026-12-24T11:08:02Z",
+          "updatedAt": "2026-12-24T11:08:02Z",
+          "description": "No",
+          "price": "1",
+          "marketId": 3834991,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"0\",\"1\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:35:00Z",
+        "windowEnd": "2026-12-24T22:40:00Z",
+        "priceToBeat": {
+          "value": "49252.02",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49089.64",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:40:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 0,
+    "retrieved_at": "2026-12-24T23:01:17.909784+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2230z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:30:00+00:00",
+    "window_end": "2026-12-24T22:35:00+00:00",
+    "contract_settlement": "0",
+    "winning_outcome": "Down",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2230z",
+      "settlement": 0
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2230z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7669070",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2230z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "Yes",
+          "price": "0",
+          "marketId": 3835053,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7669071",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2230z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "No",
+          "price": "1",
+          "marketId": 3835053,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"0\",\"1\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:30:00Z",
+        "windowEnd": "2026-12-24T22:35:00Z",
+        "priceToBeat": {
+          "value": "49378.80",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49252.02",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:35:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 0,
+    "retrieved_at": "2026-12-24T23:01:18.006571+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2225z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:25:00+00:00",
+    "window_end": "2026-12-24T22:30:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2225z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2225z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7669074",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2225z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3835055,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7669075",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2225z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3835055,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:25:00Z",
+        "windowEnd": "2026-12-24T22:30:00Z",
+        "priceToBeat": {
+          "value": "49310.16",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49378.80",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:30:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.027506+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2220z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:20:00+00:00",
+    "window_end": "2026-12-24T22:25:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2220z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2220z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7669062",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2220z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3835049,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7669063",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2220z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3835049,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:20:00Z",
+        "windowEnd": "2026-12-24T22:25:00Z",
+        "priceToBeat": {
+          "value": "49026.74",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49310.16",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:25:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.167202+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2215z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:15:00+00:00",
+    "window_end": "2026-12-24T22:20:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2215z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2215z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7667122",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2215z",
+          "createdAt": "2026-12-24T10:24:00Z",
+          "updatedAt": "2026-12-24T10:24:00Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834079,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7667123",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2215z",
+          "createdAt": "2026-12-24T10:24:00Z",
+          "updatedAt": "2026-12-24T10:24:00Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834079,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:15:00Z",
+        "windowEnd": "2026-12-24T22:20:00Z",
+        "priceToBeat": {
+          "value": "48812.83",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49026.74",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:20:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.065998+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2210z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:10:00+00:00",
+    "window_end": "2026-12-24T22:15:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2210z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2210z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7667240",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2210z",
+          "createdAt": "2026-12-24T10:24:01Z",
+          "updatedAt": "2026-12-24T10:24:01Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834138,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7667241",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2210z",
+          "createdAt": "2026-12-24T10:24:01Z",
+          "updatedAt": "2026-12-24T10:24:01Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834138,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:10:00Z",
+        "windowEnd": "2026-12-24T22:15:00Z",
+        "priceToBeat": {
+          "value": "48674.03",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48812.83",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:15:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.168820+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2205z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:05:00+00:00",
+    "window_end": "2026-12-24T22:10:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2205z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2205z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7667124",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2205z",
+          "createdAt": "2026-12-24T10:24:01Z",
+          "updatedAt": "2026-12-24T10:24:01Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834080,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7667125",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2205z",
+          "createdAt": "2026-12-24T10:24:01Z",
+          "updatedAt": "2026-12-24T10:24:01Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834080,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:05:00Z",
+        "windowEnd": "2026-12-24T22:10:00Z",
+        "priceToBeat": {
+          "value": "48574.21",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48674.03",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:10:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.189837+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-5m-2026-12-24-2200z",
+    "duration_seconds": 300,
+    "window_start": "2026-12-24T22:00:00+00:00",
+    "window_end": "2026-12-24T22:05:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2200z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-5m-2026-12-24-2200z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7667982",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2200z",
+          "createdAt": "2026-12-24T10:24:03Z",
+          "updatedAt": "2026-12-24T10:24:03Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834509,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7667983",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-5m-2026-12-24-2200z",
+          "createdAt": "2026-12-24T10:24:03Z",
+          "updatedAt": "2026-12-24T10:24:03Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834509,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "5m",
+        "windowStart": "2026-12-24T22:00:00Z",
+        "windowEnd": "2026-12-24T22:05:00Z",
+        "priceToBeat": {
+          "value": "48571.54",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48574.21",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "300s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "300s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:05:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.259000+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-15m-2026-12-24-2245z",
+    "duration_seconds": 900,
+    "window_start": "2026-12-24T22:45:00+00:00",
+    "window_end": "2026-12-24T23:00:00+00:00",
+    "contract_settlement": null,
+    "winning_outcome": null,
+    "status": "unavailable",
+    "error": "HTTP Error 404: Not Found",
+    "retrieved_at": "2026-12-24T23:01:18.206950+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-15m-2026-12-24-2230z",
+    "duration_seconds": 900,
+    "window_start": "2026-12-24T22:30:00+00:00",
+    "window_end": "2026-12-24T22:45:00+00:00",
+    "contract_settlement": "0",
+    "winning_outcome": "Down",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-15m-2026-12-24-2230z",
+      "settlement": 0
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-15m-2026-12-24-2230z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7669038",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-15m-2026-12-24-2230z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "Yes",
+          "price": "0",
+          "marketId": 3835037,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7669039",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-15m-2026-12-24-2230z",
+          "createdAt": "2026-12-24T11:08:03Z",
+          "updatedAt": "2026-12-24T11:08:03Z",
+          "description": "No",
+          "price": "1",
+          "marketId": 3835037,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"0\",\"1\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "15m",
+        "windowStart": "2026-12-24T22:30:00Z",
+        "windowEnd": "2026-12-24T22:45:00Z",
+        "priceToBeat": {
+          "value": "49378.80",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48916.99",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "3600s",
+              "bucket": "ASSET_PRICE_BUCKET_5S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "900s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:45:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 0,
+    "retrieved_at": "2026-12-24T23:01:18.334051+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-15m-2026-12-24-2215z",
+    "duration_seconds": 900,
+    "window_start": "2026-12-24T22:15:00+00:00",
+    "window_end": "2026-12-24T22:30:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-15m-2026-12-24-2215z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-15m-2026-12-24-2215z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7667186",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-15m-2026-12-24-2215z",
+          "createdAt": "2026-12-24T10:24:01Z",
+          "updatedAt": "2026-12-24T10:24:01Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834111,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7667187",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-15m-2026-12-24-2215z",
+          "createdAt": "2026-12-24T10:24:01Z",
+          "updatedAt": "2026-12-24T10:24:01Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834111,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "15m",
+        "windowStart": "2026-12-24T22:15:00Z",
+        "windowEnd": "2026-12-24T22:30:00Z",
+        "priceToBeat": {
+          "value": "48812.83",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "49378.80",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "3600s",
+              "bucket": "ASSET_PRICE_BUCKET_5S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "900s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:30:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.347184+00:00"
+  },
+  {
+    "market_slug": "cpc-btc-updown-15m-2026-12-24-2200z",
+    "duration_seconds": 900,
+    "window_start": "2026-12-24T22:00:00+00:00",
+    "window_end": "2026-12-24T22:15:00+00:00",
+    "contract_settlement": "1",
+    "winning_outcome": "Up",
+    "status": "verified_label",
+    "raw_response": {
+      "slug": "cpc-btc-updown-15m-2026-12-24-2200z",
+      "settlement": 1
+    },
+    "market_metadata": {
+      "slug": "cpc-btc-updown-15m-2026-12-24-2200z",
+      "status": "MARKET_STATUS_RESOLVED",
+      "closed": true,
+      "marketSides": [
+        {
+          "id": "7667974",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-15m-2026-12-24-2200z",
+          "createdAt": "2026-12-24T10:24:03Z",
+          "updatedAt": "2026-12-24T10:24:03Z",
+          "description": "Yes",
+          "price": "1",
+          "marketId": 3834505,
+          "long": true,
+          "tradable": true
+        },
+        {
+          "id": "7667975",
+          "marketSideType": "MARKET_SIDE_TYPE_INSTRUMENT",
+          "identifier": "cpc-btc-updown-15m-2026-12-24-2200z",
+          "createdAt": "2026-12-24T10:24:03Z",
+          "updatedAt": "2026-12-24T10:24:03Z",
+          "description": "No",
+          "price": "0",
+          "marketId": 3834505,
+          "long": false,
+          "tradable": true
+        }
+      ],
+      "outcomes": "[\"Yes\",\"No\"]",
+      "outcomePrices": "[\"1\",\"0\"]",
+      "assetPriceTerms": {
+        "marketType": "ASSET_PRICE_MARKET_TYPE_UP_DOWN",
+        "asset": {
+          "assetClass": "ASSET_CLASS_CRYPTO",
+          "symbol": "btc"
+        },
+        "indexSymbol": "BRTI",
+        "horizon": "15m",
+        "windowStart": "2026-12-24T22:00:00Z",
+        "windowEnd": "2026-12-24T22:15:00Z",
+        "priceToBeat": {
+          "value": "48571.54",
+          "currency": "USD"
+        },
+        "strike": null,
+        "rangeLower": null,
+        "rangeUpper": null,
+        "rangeKind": "ASSET_PRICE_RANGE_KIND_UNSPECIFIED",
+        "direction": "ASSET_PRICE_DIRECTION_UNSPECIFIED",
+        "settlementPrice": {
+          "value": "48812.83",
+          "currency": "USD"
+        },
+        "chart": {
+          "ranges": [
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LIVE",
+              "span": "30s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+              "span": "900s",
+              "bucket": "ASSET_PRICE_BUCKET_1S"
+            },
+            {
+              "kind": "ASSET_PRICE_CHART_KIND_LOOKBACK",
+              "span": "3600s",
+              "bucket": "ASSET_PRICE_BUCKET_5S"
+            }
+          ],
+          "resolved": {
+            "kind": "ASSET_PRICE_CHART_KIND_WINDOW",
+            "span": "900s",
+            "bucket": "ASSET_PRICE_BUCKET_1S"
+          },
+          "color": {
+            "light": "#F7931A",
+            "dark": "#F7931A"
+          },
+          "axis": {
+            "headroom": 0.15,
+            "expandRate": 0.22,
+            "contractRate": 0.03,
+            "snap": 0.001,
+            "tickCount": 5,
+            "minSpan": null
+          }
+        },
+        "priceDecimals": 2,
+        "assetName": "",
+        "priceUnit": "",
+        "nextWindowStart": "2026-12-24T22:15:00Z",
+        "contractMonth": "",
+        "pendingPriceToBeat": null
+      }
+    },
+    "target_up": 1,
+    "retrieved_at": "2026-12-24T23:01:18.360041+00:00"
+  }
+]

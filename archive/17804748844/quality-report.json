@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "files": 12,
+    "partial_slots": 1,
+    "reported_errors": 1,
+    "observations": 23,
+    "repeated_book_timestamps": 11,
+    "outside_window": 0,
+    "one_sided": 3,
+    "missing_price_to_beat": 0,
+    "book_age_over_30s": 0,
+    "future_book_timestamp": 0,
+    "invalid_quotes": 0
+  },
+  "observations_by_duration": {
+    "900": 12,
+    "300": 11
+  },
+  "unique_market_timestamp_pairs": 12
+}
