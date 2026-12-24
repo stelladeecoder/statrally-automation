@@ -26,7 +26,32 @@ def read_settlement(item):
         row["raw_response"] = data
         market = get_json(f"/market/slug/{slug}")["market"]
         row["market_metadata"] = {k: market.get(k) for k in ("slug", "status", "closed", "marketSides", "outcomes", "outcomePrices", "assetPriceTerms")}
-        print("Settlement verification:", json.dumps(row), flush=True)
+        terms = market["assetPriceTerms"]
+        if (market["slug"] != slug or market["status"] != "MARKET_STATUS_RESOLVED"
+                or market["closed"] is not True or terms["indexSymbol"] != "BRTI"
+                or terms["asset"]["symbol"] != "btc"
+                or terms["marketType"] != "ASSET_PRICE_MARKET_TYPE_UP_DOWN"
+                or terms["horizon"] != f"{seconds // 60}m"):
+            raise ValueError("Unresolved or mismatched market")
+        sides = market["marketSides"]
+        longs = [s for s in sides if s["long"] is True]
+        shorts = [s for s in sides if s["long"] is False]
+        if len(sides) != 2 or len(longs) != 1 or len(shorts) != 1:
+            raise ValueError("Ambiguous market sides")
+        if longs[0]["description"] != "Yes" or shorts[0]["description"] != "No":
+            raise ValueError("Unexpected outcome orientation")
+        if payout not in (0, 1) or Decimal(longs[0]["price"]) != payout or Decimal(shorts[0]["price"]) != 1-payout:
+            raise ValueError("Nonbinary or inconsistent payout")
+        threshold, final = terms["priceToBeat"], terms["settlementPrice"]
+        if threshold["currency"] != "USD" or final["currency"] != "USD":
+            raise ValueError("Unexpected settlement currency")
+        a, b = Decimal(threshold["value"]), Decimal(final["value"])
+        if not all(x.is_finite() and x > 0 for x in (a,b)) or a == b or (b > a) != (payout == 1):
+            raise ValueError("Tie or inconsistent official index prices")
+        row["winning_outcome"] = "Up" if payout == 1 else "Down"
+        row["target_up"] = int(payout)
+        row["status"] = "verified_label"
+        print("Verified settlement:", slug, row["winning_outcome"], flush=True)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as exc:
         row["status"] = "unavailable"
         row["error"] = str(exc)
@@ -43,9 +68,9 @@ def main():
     output = Path("snapshots")
     output.mkdir(exist_ok=True)
     (output / f"settlements_{now}.json").write_text(json.dumps(rows, indent=2) + "\n")
-    print("Official payouts received:", sum(r["status"] == "payout_received" for r in rows), "/", len(rows))
-    if not any(r["status"] == "payout_received" for r in rows):
-        raise SystemExit("No official payouts retrieved")
+    print("Verified labels:", sum(r["status"] == "verified_label" for r in rows), "/", len(rows))
+    if not any(r["status"] == "verified_label" for r in rows):
+        raise SystemExit("No verified labels retrieved")
 
 if __name__ == "__main__":
     main()
