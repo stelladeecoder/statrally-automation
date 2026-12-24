@@ -1,0 +1,28 @@
+name: BTC public market snapshots
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect public market snapshots (GET only)
+        run: python src/btc_public_collector.py --output-dir snapshots
+      - name: Upload snapshot as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: btc-snapshot-${{ github.run_id }}
+          path: snapshots/*.json
+          if-no-files-found: error
+          retention-days: 30
