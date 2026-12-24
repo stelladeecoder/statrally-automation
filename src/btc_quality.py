@@ -11,10 +11,18 @@ def audit(directory):
         counts["files"] += 1
         try:
             data = json.loads(path.read_text())
-            if data["venue"] != "Polymarket US" or data["schema_version"] not in (3, 4):
+            if data["venue"] != "Polymarket US" or data["schema_version"] not in (3, 4, 5):
                 raise ValueError("Unexpected schema or venue")
             observed = datetime.fromisoformat(data["observed_at"])
             completed = datetime.fromisoformat(data["completed_at"])
+            if data["schema_version"] == 5:
+                spot = data.get("btc_spot")
+                counts["missing_spot"] += spot is None
+                if spot:
+                    counts["spot_observations"] += 1
+                    counts["spot_age_over_30s"] += spot["trade_age_seconds"] > 30
+                    counts["spot_future_timestamp"] += spot["trade_age_seconds"] < 0
+                    counts["spot_invalid"] += not (spot["price"] > 0 and 0 < spot["bid"] <= spot["ask"] and spot["settlement_index"] is False)
             counts["partial_slots"] += len(data["markets"]) != 2
             counts["reported_errors"] += len(data["errors"])
             for market in data["markets"]:
@@ -49,5 +57,5 @@ if __name__ == "__main__":
     report = audit(args.input_dir)
     args.output.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
-    if not report["counts"].get("observations") or any(report["counts"].get(k) for k in ("invalid_files", "invalid_quotes", "outside_window")):
+    if not report["counts"].get("observations") or any(report["counts"].get(k) for k in ("invalid_files", "invalid_quotes", "outside_window", "spot_invalid")):
         raise SystemExit("Snapshot quality audit failed")
