@@ -1,0 +1,39 @@
+name: BTC dataset build
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - src/btc_dataset.py
+      - .github/workflows/btc-dataset.yml
+  schedule:
+    - cron: '19 */6 * * *'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Retrieve recent artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p archive
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | select(.name | startswith("btc-snapshot-") or startswith("settlement-verification")) | [.id,.workflow_run.id] | @tsv' > artifacts.tsv
+          head -n 200 artifacts.tsv > recent.tsv
+          while IFS=$'\t' read -r id run; do
+            mkdir -p "archive/$id"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/$id.zip"
+            unzip -oq "$RUNNER_TEMP/$id.zip" -d "archive/$id"
+          done < recent.tsv
+      - run: python src/btc_dataset.py archive
+      - uses: actions/upload-artifact@v6
+        with:
+          name: btc-training-dataset-${{ github.run_id }}
+          path: dataset.jsonl
+          retention-days: 90
