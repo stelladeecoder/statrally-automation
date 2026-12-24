@@ -86,7 +86,7 @@ def collect(now=None):
     live = now is None
     now = int(time.time()) if live else int(now)
     record = {
-        "schema_version": 3, "venue": "Polymarket US", "source": BASE,
+        "schema_version": 4, "venue": "Polymarket US", "source": BASE,
         "observed_at": utc(now).isoformat(), "observed_epoch": now,
         "markets": [], "errors": [],
     }
@@ -148,6 +148,8 @@ def main():
     start = time.monotonic()
     previous = {}
     saved = 0
+    complete = 0
+    counts = {duration: 0 for duration in DURATIONS}
     for index in range(args.samples):
         wait = start + index * args.interval - time.monotonic()
         if index and wait < -1:
@@ -155,23 +157,28 @@ def main():
             continue
         time.sleep(max(0, wait))
         data = collect()
-        if data["errors"] or len(data["markets"]) != len(DURATIONS):
+        if data["errors"]:
             print("Incomplete US snapshot", data["errors"], flush=True)
-            previous.clear()
+            for error in data["errors"]:
+                previous.pop(error["duration_seconds"], None)
+        if not data["markets"]:
             continue
+        if len(data["markets"]) == len(DURATIONS):
+            complete += 1
         for market in data["markets"]:
             duration = market["duration_seconds"]
             market["metrics"] = metrics(market, previous.get(duration))
             previous[duration] = market
+            counts[duration] += 1
             print(market["market_slug"], market["book_timestamp"], market["metrics"])
         data["completed_at"] = utc(time.time()).isoformat()
         path = args.output_dir / f"btc_us_{data['observed_epoch']}.json"
         path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
         saved += 1
-        print(f"Polymarket US saved {path} markets=2 errors=0", flush=True)
-    print(f"Complete US snapshot pairs: {saved}/{args.samples}")
+        print(f"Polymarket US saved {path} markets={len(data['markets'])} errors={len(data['errors'])}", flush=True)
+    print(f"Complete US snapshot pairs: {complete}/{args.samples}; saved slots: {saved}; market counts: {counts}")
     if not saved:
-        raise SystemExit("No complete US snapshots available")
+        raise SystemExit("No US market snapshots available")
 
 
 if __name__ == "__main__":
