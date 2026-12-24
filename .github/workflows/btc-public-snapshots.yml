@@ -19,7 +19,10 @@ jobs:
           python-version: "3.12"
       - name: Collect public market snapshots (GET only)
         run: python src/btc_public_collector.py --output-dir snapshots
+      - name: Audit snapshot quality
+        run: python src/btc_quality.py
       - name: Upload snapshot as workflow artifact
+        if: always()
         uses: actions/upload-artifact@v6
         with:
           name: btc-snapshot-${{ github.run_id }}
