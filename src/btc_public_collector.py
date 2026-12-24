@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from decimal import Decimal
 import json
+import os
 from pathlib import Path
 import time
 import urllib.request
@@ -25,7 +26,7 @@ def get_json(path):
     req = urllib.request.Request(BASE + path, method="GET", headers={
         "User-Agent": "BTC-Research-Collector/1.0", "Accept": "application/json"
     })
-    with urllib.request.build_opener(NoRedirect()).open(req, timeout=12) as response:
+    with urllib.request.build_opener(NoRedirect()).open(req, timeout=6) as response:
         return json.load(response)
 
 
@@ -85,20 +86,20 @@ def collect(now=None):
     live = now is None
     now = int(time.time()) if live else int(now)
     record = {
-        "schema_version": 2, "venue": "Polymarket US", "source": BASE,
+        "schema_version": 3, "venue": "Polymarket US", "source": BASE,
         "observed_at": utc(now).isoformat(), "observed_epoch": now,
         "markets": [], "errors": [],
     }
 
     def read_duration(seconds):
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 entry = snapshot(seconds, now)
                 if live and int(time.time()) >= now - now % seconds + seconds:
                     raise ValueError("Window ended during collection")
                 return entry, None
             except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as exc:
-                if not live or attempt == 2:
+                if not live or attempt == 1 or "Window ended" in str(exc):
                     return None, {"duration_seconds": seconds, "error": str(exc)}
                 time.sleep(2 ** attempt)
 
@@ -111,22 +112,66 @@ def collect(now=None):
     return record
 
 
+def metrics(market, previous):
+    """Measure displayed liquidity in Up contracts. Down mirrors this same book."""
+    up = market["outcomes"][0]
+    bid, ask = up["best_bid"], up["best_ask"]
+    buy, sell = (sum(Decimal(row["size"]) for row in up[side][:5])
+                 for side in ("bids", "asks"))
+    midpoint = (bid + ask) / 2 if market["two_sided"] else None
+    stamp = datetime.fromisoformat(market["book_timestamp"])
+    result = {
+        "newer_in_window": None,
+        "bid_depth_5": float(buy), "ask_depth_5": float(sell),
+        "imbalance_5": round(float((buy - sell) / (buy + sell)), 6) if buy + sell else None,
+        "spread_cents": round(100 * (ask - bid), 6) if midpoint is not None else None,
+        "up_midpoint": midpoint, "change_cents": None, "elapsed_seconds": None,
+    }
+    if previous and previous["market_slug"] == market["market_slug"]:
+        elapsed = (stamp - datetime.fromisoformat(previous["book_timestamp"])).total_seconds()
+        result["newer_in_window"] = elapsed > 0
+        last = previous["metrics"]["up_midpoint"]
+        if elapsed > 0 and last is not None and midpoint is not None:
+            result["change_cents"] = round(100 * (midpoint - last), 6)
+            result["elapsed_seconds"] = elapsed
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", type=Path, default=Path("snapshots"))
+    parser.add_argument("--samples", type=int, choices=range(1, 13),
+                        default=12 if os.getenv("GITHUB_ACTIONS") == "true" else 1)
+    parser.add_argument("--interval", type=int, default=15, choices=range(5, 16))
     args = parser.parse_args()
-    data = collect()
-    if data["errors"] and any("Window ended" in err["error"] for err in data["errors"]):
-        data = collect()
-    if data["errors"] or len(data["markets"]) != len(DURATIONS):
-        raise SystemExit("Incomplete US snapshot: " + json.dumps(data["errors"]))
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    path = args.output_dir / f"btc_us_{data['observed_epoch']}.json"
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    print(f"Polymarket US saved {path} markets={len(data['markets'])} errors=0")
-    for market in data["markets"]:
-        print(market["market_slug"], market["book_timestamp"],
-              "two-sided" if market["two_sided"] else "one-sided")
+    start = time.monotonic()
+    previous = {}
+    saved = 0
+    for index in range(args.samples):
+        wait = start + index * args.interval - time.monotonic()
+        if index and wait < -1:
+            print("Skipping missed sampling slot", index + 1)
+            continue
+        time.sleep(max(0, wait))
+        data = collect()
+        if data["errors"] or len(data["markets"]) != len(DURATIONS):
+            print("Incomplete US snapshot", data["errors"], flush=True)
+            previous.clear()
+            continue
+        for market in data["markets"]:
+            duration = market["duration_seconds"]
+            market["metrics"] = metrics(market, previous.get(duration))
+            previous[duration] = market
+            print(market["market_slug"], market["book_timestamp"], market["metrics"])
+        data["completed_at"] = utc(time.time()).isoformat()
+        path = args.output_dir / f"btc_us_{data['observed_epoch']}.json"
+        path.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
+        saved += 1
+        print(f"Polymarket US saved {path} markets=2 errors=0", flush=True)
+    print(f"Complete US snapshot pairs: {saved}/{args.samples}")
+    if not saved:
+        raise SystemExit("No complete US snapshots available")
 
 
 if __name__ == "__main__":
