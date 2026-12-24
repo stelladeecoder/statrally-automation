@@ -2,6 +2,11 @@ name: BTC public market snapshots
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - src/btc_public_collector.py
+      - src/btc_quality.py
+      - .github/workflows/btc-public-snapshots.yml
   schedule:
     - cron: "*/5 * * * *"
 
