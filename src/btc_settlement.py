@@ -24,6 +24,9 @@ def read_settlement(item):
         row["status"] = "payout_received"
         # Preserve official payout without assuming the outcome orientation.
         row["raw_response"] = data
+        market = get_json(f"/market/slug/{slug}")["market"]
+        row["market_metadata"] = {k: market.get(k) for k in ("slug", "status", "closed", "marketSides", "outcomes", "outcomePrices", "assetPriceTerms")}
+        print("Settlement verification:", json.dumps(row), flush=True)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as exc:
         row["status"] = "unavailable"
         row["error"] = str(exc)
