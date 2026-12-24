@@ -30,6 +30,35 @@ def get_json(path):
         return json.load(response)
 
 
+def spot_snapshot():
+    """Independent Coinbase spot proxy, not the BRTI settlement index."""
+    started = time.time()
+    req = urllib.request.Request(
+        "https://api.exchange.coinbase.com/products/BTC-USD/ticker",
+        method="GET", headers={"User-Agent": "BTC-Research-Collector/1.0",
+                               "Accept": "application/json"})
+    with urllib.request.build_opener(NoRedirect()).open(req, timeout=4) as response:
+        ticker = json.load(response)
+    received = time.time()
+    price, bid, ask = (Decimal(ticker[k]) for k in ("price", "bid", "ask"))
+    stamp = datetime.fromisoformat(ticker["time"])
+    if not all(x.is_finite() and x > 0 for x in (price, bid, ask)) or bid > ask:
+        raise ValueError("Invalid Coinbase ticker")
+    return {"source": "Coinbase Exchange BTC-USD", "settlement_index": False,
+            "price": float(price), "bid": float(bid), "ask": float(ask),
+            "trade_timestamp": stamp.isoformat(),
+            "requested_at": utc(started).isoformat(),
+            "received_at": utc(received).isoformat(),
+            "trade_age_seconds": (utc(received) - stamp).total_seconds()}
+
+
+def safe_spot():
+    try:
+        return spot_snapshot(), None
+    except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as exc:
+        return None, str(exc)
+
+
 def levels(rows, complement=False, reverse=False):
     result = []
     for row in rows or []:
@@ -86,7 +115,7 @@ def collect(now=None):
     live = now is None
     now = int(time.time()) if live else int(now)
     record = {
-        "schema_version": 4, "venue": "Polymarket US", "source": BASE,
+        "schema_version": 5, "venue": "Polymarket US", "source": BASE,
         "observed_at": utc(now).isoformat(), "observed_epoch": now,
         "markets": [], "errors": [],
     }
@@ -103,12 +132,14 @@ def collect(now=None):
                     return None, {"duration_seconds": seconds, "error": str(exc)}
                 time.sleep(2 ** attempt)
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        spot_future = pool.submit(safe_spot)
         for entry, error in pool.map(read_duration, DURATIONS):
             if error:
                 record["errors"].append(error)
             else:
                 record["markets"].append(entry)
+        record["btc_spot"], record["btc_spot_error"] = spot_future.result()
     return record
 
 
