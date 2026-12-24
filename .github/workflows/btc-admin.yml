@@ -1,0 +1,71 @@
+name: BTC private spot check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/btc-admin.yml']
+  schedule:
+    - cron: '17 14 * * *'
+permissions: {}
+concurrency:
+  group: edge-private-spot
+  cancel-in-progress: false
+jobs:
+  private-spot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check closed candles and post only to the verified admin channel
+        env:
+          DEST: ${{ vars.EDGE_ADMIN_CHANNEL_ID }}
+          HOOK: ${{ secrets.STATRALLY_ADMIN_DISCORD_WEBHOOK }}
+        shell: python
+        run: |
+          import json, math, os, re, time
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          def call(url, payload=None):
+              data = None if payload is None else json.dumps(payload).encode()
+              request = Request(url, data=data, headers={"Content-Type":"application/json",
+                                "User-Agent":"DiscordBot (https://github.com/stelladeecoder/statrally-automation, 1.0)"})
+              with build_opener(NoRedirect).open(request, timeout=12) as response:
+                  return json.load(response)
+
+          def summary(rows, now):
+              end = (int(now)-15)//300*300
+              candles = {int(r[0]): r for r in rows}
+              recent = [candles[end-i*300] for i in (3,2,1)]
+              for _, low, high, start, close, volume in recent:
+                  if not (0 < low <= min(start, close) <= max(start, close) <= high
+                          and volume > 0 and all(math.isfinite(v) for v in (low,high,start,close,volume))):
+                      raise ValueError()
+              close = recent[-1][4]
+              changes = [100*(close/recent[-i][3]-1) for i in (1,3)]
+              return (f"**BTC/USD • Coinbase spot** | <t:{end}:f>\n"
+                      f"Close ${close:,.2f} • 5m {changes[0]:+.2f}% • trailing 15m {changes[1]:+.2f}%\n"
+                      "Closed candles only. Admin research • no forecast or trade signal.")
+
+          def send(hook, channel, text):
+              if not re.fullmatch(r"https://discord\.com/api/webhooks/[0-9]+/[a-zA-Z0-9_.-]+", hook):
+                  raise ValueError()
+              if not re.fullmatch("[0-9]{17,20}", channel) or call(hook)["channel_id"] != channel:
+                  raise ValueError()
+              result = call(hook+"?wait=true", {"content":text,"allowed_mentions":{"parse":[]}})
+              if result["channel_id"] != channel or not result["id"]:
+                  raise ValueError()
+
+          if __name__ == "__main__":
+              stage = "market data"
+              try:
+                  candles = call("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=300")
+                  text = summary(candles, time.time())
+                  stage = "private delivery"
+                  send(os.environ["HOOK"].strip(), os.environ["DEST"], text)
+                  print("Private snapshot delivered.")
+              except Exception as error:
+                  raise SystemExit(f"Stopped at {stage} ({type(error).__name__}).") from None
